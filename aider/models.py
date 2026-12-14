@@ -1103,7 +1103,7 @@ def register_models(model_settings_fnames):
                 # Add the new settings
                 MODEL_SETTINGS.append(model_settings)
         except Exception as e:
-            raise Exception(f"Error loading model settings from {model_settings_fname}: {e}")
+            raise Exception(f"Error loading model settings from {model_settings_fname}: {e}") from e
         files_loaded.append(model_settings_fname)
 
     return files_loaded
@@ -1126,7 +1126,7 @@ def register_litellm_models(model_fnames):
             # Defer registration with litellm to faster path.
             model_info_manager.local_model_metadata.update(model_def)
         except Exception as e:
-            raise Exception(f"Error loading model definition from {model_fname}: {e}")
+            raise Exception(f"Error loading model definition from {model_fname}: {e}") from e
 
         files_loaded.append(model_fname)
 
