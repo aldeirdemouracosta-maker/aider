@@ -116,7 +116,7 @@ cog.out(get_supported_languages_md())
 | fortran              | .f90                 |    ✓     |   ✓    |
 | fortran              | .f95                 |    ✓     |   ✓    |
 | func                 | .fc                  |          |   ✓    |
-| gdscript             | .gd                  |          |   ✓    |
+| gdscript             | .gd                  |    ✓     |   ✓    |
 | gitattributes        | .gitattributes       |          |   ✓    |
 | gitcommit            | .gitcommit           |          |   ✓    |
 | gitignore            | .gitignore           |          |   ✓    |

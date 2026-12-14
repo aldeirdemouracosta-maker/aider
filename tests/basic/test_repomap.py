@@ -340,6 +340,9 @@ class TestRepoMapAllLanguages(unittest.TestCase):
     def test_language_zig(self):
         self._test_language_repo_map("zig", "zig", "add")
 
+    def test_language_gdscript(self):
+        self._test_language_repo_map("gdscript", "gd", "accumulate")
+
     def test_language_csharp(self):
         self._test_language_repo_map("csharp", "cs", "IGreeter")
 
