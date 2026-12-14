@@ -1,0 +1,9 @@
+{
+  "name": "ghidra-aider-re",
+  "version": "0.1.0",
+  "description": "Run, review and test the Ghidra to aider reverse-engineering workflow (contrib/re-ghidra).",
+  "author": {
+    "name": "aldeirdemouracosta-maker"
+  },
+  "keywords": ["reverse-engineering", "ghidra", "aider"]
+}
