@@ -213,6 +213,18 @@ print(my_function(3, 4))
             # close the open cache files, so Windows won't error
             del repo_map
 
+    def test_tags_are_not_duplicated(self):
+        # Each definition and reference must be reported exactly once.
+        with IgnorantTemporaryDirectory() as temp_dir:
+            fname = os.path.join(temp_dir, "mod.py")
+            Path(fname).write_text("def run():\n    helper()\n")
+
+            io = InputOutput()
+            repo_map = RepoMap(main_model=self.GPT35, root=temp_dir, io=io)
+            tags = list(repo_map.get_tags_raw(fname, "mod.py"))
+
+            self.assertEqual([(t.kind, t.name) for t in tags], [("def", "run"), ("ref", "helper")])
+
     def test_get_repo_map_all_files(self):
         test_files = [
             "test_file0.py",
