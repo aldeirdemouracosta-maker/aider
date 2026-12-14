@@ -2,11 +2,14 @@ import time
 import unittest
 from unittest.mock import MagicMock
 
+import pytest
+
 from aider.commands import Commands
 from aider.io import InputOutput
 from aider.scrape import Scraper
 
 
+@pytest.mark.network
 class TestScrape(unittest.TestCase):
     def test_scrape_self_signed_ssl(self):
         def scrape_with_retries(scraper, url, max_retries=5, delay=0.5):

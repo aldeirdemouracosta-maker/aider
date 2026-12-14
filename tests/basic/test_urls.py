@@ -1,8 +1,10 @@
+import pytest
 import requests
 
 from aider import urls
 
 
+@pytest.mark.network
 def test_urls():
     url_attributes = [
         attr

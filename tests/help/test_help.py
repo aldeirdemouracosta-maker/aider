@@ -2,6 +2,7 @@ import time
 import unittest
 from unittest.mock import MagicMock
 
+import pytest
 from requests.exceptions import ConnectionError, ReadTimeout
 
 import aider
@@ -12,6 +13,7 @@ from aider.io import InputOutput
 from aider.models import Model
 
 
+@pytest.mark.network
 class TestHelp(unittest.TestCase):
     @staticmethod
     def retry_with_backoff(func, max_time=60, initial_delay=1, backoff_factor=2):

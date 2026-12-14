@@ -46,6 +46,7 @@ def test_voice_init_invalid_device(mock_sounddevice):
     assert "not found" in str(exc.value)
 
 
+@pytest.mark.audio
 def test_voice_init_invalid_format():
     with patch("aider.voice.sf", MagicMock()):  # Need to mock sf to avoid SoundDeviceError
         with pytest.raises(ValueError) as exc:
@@ -53,6 +54,7 @@ def test_voice_init_invalid_format():
         assert "Unsupported audio format" in str(exc.value)
 
 
+@pytest.mark.audio
 def test_callback_processing():
     with patch("aider.voice.sf", MagicMock()):  # Need to mock sf to avoid SoundDeviceError
         voice = Voice()
@@ -72,6 +74,7 @@ def test_callback_processing():
         assert not voice.q.empty()
 
 
+@pytest.mark.audio
 def test_get_prompt():
     with patch("aider.voice.sf", MagicMock()):  # Need to mock sf to avoid SoundDeviceError
         voice = Voice()
@@ -85,6 +88,7 @@ def test_get_prompt():
         assert "░" in prompt  # Should contain some empty blocks
 
 
+@pytest.mark.audio
 def test_record_and_transcribe_keyboard_interrupt():
     with patch("aider.voice.sf", MagicMock()):
         voice = Voice()
@@ -93,6 +97,7 @@ def test_record_and_transcribe_keyboard_interrupt():
             assert result is None
 
 
+@pytest.mark.audio
 def test_record_and_transcribe_device_error():
     with patch("aider.voice.sf", MagicMock()):
         voice = Voice()

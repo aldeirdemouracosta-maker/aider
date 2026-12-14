@@ -2,9 +2,12 @@ import os
 import unittest
 from unittest.mock import patch
 
+import pytest
+
 from aider.main import main
 
 
+@pytest.mark.streamlit
 class TestBrowser(unittest.TestCase):
     @patch("aider.main.launch_gui")
     def test_browser_flag_imports_streamlit(self, mock_launch_gui):
