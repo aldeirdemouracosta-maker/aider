@@ -32,9 +32,9 @@ Tag = namedtuple("Tag", "rel_fname fname line name kind".split())
 SQLITE_ERRORS = (sqlite3.OperationalError, sqlite3.DatabaseError, OSError)
 
 
-CACHE_VERSION = 3
+CACHE_VERSION = 4
 if USING_TSL_PACK:
-    CACHE_VERSION = 4
+    CACHE_VERSION = 5
 
 UPDATING_REPO_MAP_MESSAGE = "Updating repo map"
 
@@ -306,8 +306,7 @@ class RepoMap:
         for tag, nodes in captures.items():
             for node in nodes:
                 captures_by_tag[tag].append(node)
-            captures_by_tag[tag].append(node)
-            matches.append((node, tag))
+                matches.append((node, tag))
 
         if USING_TSL_PACK:
             all_nodes = [(node, tag) for tag, nodes in captures_by_tag.items() for node in nodes]
